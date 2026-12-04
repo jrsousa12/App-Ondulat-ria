@@ -1,0 +1,37 @@
+/* ============ Celular deitado e telas grandes ============
+   Carregado depois de estilo.css (a ordem importa).
+   Celular deitado: pouca altura → menu vira coluna fina à esquerda
+   e o topo deixa de ficar preso, para sobrar espaço ao conteúdo. */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 959px) {
+  :root { --rail: 84px; }
+  body { padding-bottom: 16px; padding-left: calc(var(--rail) + env(safe-area-inset-left, 0px)); }
+  .topo { position: static; padding: 6px var(--esp-2); }
+  .logo { font-size: 1.05rem; }
+  .logo-icone { width: 26px; height: 26px; }
+  .onda-header { display: none; }
+  .nav-inferior {
+    top: 0; bottom: 0; right: auto; width: calc(var(--rail) + env(safe-area-inset-left, 0px));
+    flex-direction: column; justify-content: center; gap: 2px;
+    padding: 8px 4px 8px calc(4px + env(safe-area-inset-left, 0px));
+    border-top: none; border-right: 1px solid var(--borda);
+  }
+  .nav-item { flex: 0 0 auto; min-height: 44px; margin: 0; padding: 4px 2px; font-size: 0.68rem; }
+  .nav-icone { width: 22px; height: 22px; }
+  .nav-ponto { top: 2px; left: calc(50% + 6px); }
+  .conteudo { max-width: 900px; padding: var(--esp-2); }
+  #avisos { bottom: 16px; left: calc(50% + var(--rail) / 2); }
+  .home-grade { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--esp-2); align-items: start; }
+  .trilhas-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .perfil-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--esp-2); align-items: start; }
+  .onboarding { max-width: 640px; }
+}
+
+/* Tablet e telas maiores: primeira tela mais larga */
+@media (min-width: 640px) {
+  .onboarding { max-width: 620px; padding: var(--esp-4); }
+}
+/* Monitores largos: aproveita melhor a largura */
+@media (min-width: 1400px) {
+  .conteudo { max-width: 1200px; }
+  .trilhas-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
