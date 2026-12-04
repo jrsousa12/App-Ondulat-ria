@@ -33,12 +33,9 @@ Abrir o `index.html` direto do computador (`file://`) não funciona. Para testar
    - Substitua `js/chave-publica.js` pelo arquivo gerado.
    - Com isso, os alunos passam a gerar em Perfil um arquivo cifrado que só você abre.
 2. **Decifrar relatórios:** importe a chave privada e selecione os arquivos dos alunos. Dá para exportar tudo em CSV, com a nota de cada trilha.
-3. **PIN do modo professor:** o modo professor é aberto com 7 toques no logotipo e mostra as explicações durante o quiz. Para trocar o PIN, gere um `pin-professor.js` novo e substitua o que está em `js/`. O PIN fica só como hash.
-
-> **Troque o PIN padrão** (é o mesmo da versão anterior do app) antes de usar com a turma.
 
 **Limites honestos:**
-- O app não tem servidor. Por isso o PIN e a verificação de integridade **dificultam** a fraude, mas não a **impedem**.
+- O app não tem servidor. Por isso a verificação de integridade **dificulta** a fraude, mas não a **impede**.
 - Use os registros de comportamento como pistas: troca de aba durante o quiz, respostas rápidas demais e importação de backup.
 
 ## Conferências automáticas
@@ -71,7 +68,7 @@ As duas rodam sozinhas no GitHub a cada envio (aba **Actions**). Um ❌ vermelho
 | `js/quiz.js`, `js/registro.js`, `js/progresso.js` | Motor de questões, caderno de erros e regras de progresso |
 | `js/storage.js` | Dados no aparelho, validação de backup e vários alunos |
 | `js/dialogos.js`, `js/ui.js`, `js/fx.js`, `js/preferencias.js`, `js/pwa.js` | Diálogos, peças visuais, efeitos, preferências e instalação |
-| `js/crypto.js`, `js/relatorio.js`, `js/modo-professor.js`, `js/pin-professor.js`, `js/chave-publica.js` | Envio cifrado ao professor e modo professor |
+| `js/crypto.js`, `js/relatorio.js`, `js/chave-publica.js` | Envio cifrado ao professor |
 | `professor.html`, `js/professor.js`, `css/professor.css` | Ferramenta do professor |
 | `dados/` | Textos, questões e flashcards |
 | `sw.js`, `manifest.webmanifest`, `icones/` | Instalação e uso sem internet |

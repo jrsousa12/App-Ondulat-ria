@@ -1,6 +1,5 @@
 import { esc, shuffle, formatarDuracao } from './utils.js';
 import { avisar } from './dialogos.js';
-import { estaEmModoProfessor } from './modo-professor.js';
 import { carregarJSON, nomeSubtema } from './conteudo.js';
 import { iconeTrilha, esqueleto, etapas } from './ui.js';
 import * as fx from './fx.js';
@@ -368,8 +367,7 @@ export async function renderTrilha(id, dados, salvarDados) {
 
     if (acertou) fx.acerto(); else fx.erro();
     const primeiraTentativa = estado.tentativasQuiz === 1;
-    const profMode = estaEmModoProfessor();
-    const mostrarExplicacao = !primeiraTentativa || profMode || acertou;
+    const mostrarExplicacao = !primeiraTentativa || acertou;
     const explicacao = mostrarExplicacao
       ? `<p style="margin-top:6px">${formatarTexto(q.explicacao || '')}</p>`
       : `<p style="margin-top:6px;color:var(--texto-fraco)">Conceito a revisar: <strong>${esc(nomeSubtema(q.subtema))}</strong>. A explicação completa aparece no final do quiz.</p>`;

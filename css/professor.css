@@ -43,10 +43,6 @@ main { max-width: 900px; margin: 0 auto; padding: 0 var(--esp-2) var(--esp-4); }
 .btn-perigo { background: var(--erro); color: #fff; }
 .btn:focus-visible { outline: 2px solid var(--ciano); outline-offset: 2px; }
 
-.form-pin { display: grid; gap: 6px; max-width: 360px; }
-.form-pin label { font-weight: 600; font-size: 0.9rem; margin-top: 8px; }
-.form-pin input { padding: 12px; border: 1px solid var(--borda); border-radius: var(--raio); background: var(--bg); color: var(--texto); font-size: 1rem; font-family: inherit; }
-.form-pin input:focus { outline: none; border-color: var(--ciano); }
 
 /* Diálogos e avisos (mesmos do app) */
 .modal { margin: auto; width: min(92vw, 400px); padding: var(--esp-3); border: 1px solid var(--borda); border-radius: var(--raio-g); background: var(--bg-elev); color: var(--texto); text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }

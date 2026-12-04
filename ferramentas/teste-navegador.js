@@ -176,10 +176,9 @@ function confere(cond, msg) {
     const recusado = await pagina.evaluate(async () => (await import('/js/storage.js')).storage.importar('{"dados":{}}'));
     confere(recusado === null, 'arquivo que não é backup é recusado');
 
-    console.log('PIN do professor');
-    const pinOk = await pagina.evaluate(async () => (await import('/js/modo-professor.js')).verificarPin('ondas2026'));
-    const pinErrado = await pagina.evaluate(async () => (await import('/js/modo-professor.js')).verificarPin('errado'));
-    confere(pinOk.ok === true && pinErrado.ok === false, 'PIN confere pelo hash');
+    console.log('Modo professor com PIN removido');
+    const semPin = (await pagina.request.get(base + '/js/modo-professor.js')).status();
+    confere(semPin === 404, 'arquivo do modo professor não existe mais');
 
     console.log('Saída');
     await pagina.goto('about:blank');
@@ -211,7 +210,7 @@ function confere(cond, msg) {
     console.log('Ferramenta do professor');
     await pagina.goto(base + '/professor.html');
     await pagina.waitForTimeout(500);
-    confere(await pagina.isVisible('#form-pin'), 'professor.html abre');
+    confere(await pagina.isVisible('#btn-gerar') && await pagina.isVisible('#btn-importar') && !(await pagina.$('#form-pin')), 'professor.html abre (chaves e relatórios; sem a parte do PIN)');
 
     confere(erros.length === 0, 'nenhum erro no console' + (erros.length ? ': ' + erros.join(' | ') : ''));
   } catch (e) {

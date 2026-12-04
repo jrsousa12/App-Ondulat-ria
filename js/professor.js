@@ -1,7 +1,5 @@
 import { gerarParChaves, descriptografarRelatorio } from './crypto.js';
 import { hojeLocal } from './utils.js';
-import { hashPin } from './modo-professor.js';
-import { arrayBufferToBase64 } from './crypto.js';
 import { confirmar, informar, avisar } from './dialogos.js';
 
 const $ = sel => document.querySelector(sel);
@@ -333,34 +331,6 @@ $('#btn-limpar').addEventListener('click', async () => {
   relatoriosDecifrados = [];
   $('#card-resultados').hidden = true;
   renderizarResultados();
-});
-
-function baixarTexto(nome, conteudo, tipo) {
-  const blob = new Blob([conteudo], { type: tipo });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = nome;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-$('#form-pin').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const pin = $('#pin-novo').value;
-  if (pin.length < 6) { avisar('Use pelo menos 6 caracteres.', 'erro'); return; }
-  if (pin !== $('#pin-conf').value) { avisar('Os dois PINs não são iguais.', 'erro'); return; }
-  const sal = arrayBufferToBase64(crypto.getRandomValues(new Uint8Array(16)).buffer);
-  const iteracoes = 200000;
-  const hash = await hashPin(pin, sal, iteracoes);
-  const js = `// PIN do modo professor, guardado só como hash (PBKDF2-SHA256 com sal).\n` +
-    `// Gerado por professor.html em ${hojeLocal()}.\n` +
-    `export const PIN_PROFESSOR = {\n  sal: '${sal}',\n  iteracoes: ${iteracoes},\n  hash: '${hash}'\n};\n`;
-  baixarTexto('pin-professor.js', js, 'text/javascript');
-  e.target.reset();
-  avisar('Arquivo pin-professor.js baixado. Substitua o arquivo em js/ no repositório.', 'ok', 6000);
 });
 
 (function init() {

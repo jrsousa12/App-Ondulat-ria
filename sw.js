@@ -1,7 +1,7 @@
 /* Service worker: guarda o app no aparelho para abrir sem internet.
    Estratégia: responde com a cópia guardada e atualiza a cópia em segundo plano,
    então uma versão nova chega na próxima vez que o app for aberto com internet. */
-const CACHE = 'ondulatoria-v3';
+const CACHE = 'ondulatoria-v4';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -24,10 +24,8 @@ const ARQUIVOS = [
   './js/inicio.js',
   './js/lab.js',
   './js/lista-trilhas.js',
-  './js/modo-professor.js',
   './js/onboarding.js',
   './js/perfil.js',
-  './js/pin-professor.js',
   './js/praticar.js',
   './js/preferencias.js',
   './js/progresso.js',

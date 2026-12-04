@@ -1,15 +1,14 @@
-/* Ponto de entrada: carrega os dados, controla a navegação entre telas e o modo professor. */
+/* Ponto de entrada: carrega os dados, controla a navegação entre telas. */
 import { storage, consumirErroQuota, perfis } from './storage.js';
 import { esc, hojeLocal } from './utils.js';
 import { renderTrilha, cleanupTrilha } from './trilhas.js';
 import { renderLab, cleanupLab } from './lab.js';
 import { renderPraticar, cleanupPraticar } from './praticar.js';
-import { estaEmModoProfessor, ativarModoProfessor, desativarModoProfessor, verificarPin } from './modo-professor.js';
 import { verificarNovosBadges, mostrarToastBadges, listarTodosBadges } from './badges.js';
 import { renderDesempenho } from './desempenho.js';
 import { TRILHAS, IDS_TRILHAS } from './conteudo.js';
 import { instalarGuardaSaida } from './sair.js';
-import { confirmar, pedirTexto, avisar } from './dialogos.js';
+import { confirmar, avisar } from './dialogos.js';
 import { renderInicio } from './inicio.js';
 import { renderListaTrilhas } from './lista-trilhas.js';
 import { renderPerfil } from './perfil.js';
@@ -142,56 +141,6 @@ function renderRecuperacao() {
   });
 }
 
-/* ============ Modo professor ============ */
-function atualizarBadgeProfessor() {
-  const badge = document.getElementById('badge-prof');
-  if (!estaEmModoProfessor()) { badge?.remove(); return; }
-  if (badge) return;
-  const el = document.createElement('button');
-  el.type = 'button';
-  el.id = 'badge-prof';
-  el.className = 'badge-prof';
-  el.textContent = '👨‍🏫 Professor';
-  el.title = 'Desativar o modo professor';
-  el.addEventListener('click', async () => {
-    if (await confirmar({ titulo: 'Desativar o modo professor?', ok: 'Desativar' })) {
-      desativarModoProfessor();
-      atualizarBadgeProfessor();
-      navegar(location.hash.slice(1) || 'inicio');
-    }
-  });
-  document.querySelector('.topo-acoes')?.prepend(el);
-}
-
-async function pedirPinProfessor() {
-  const pin = await pedirTexto({ titulo: 'Modo professor', texto: 'Digite o PIN do professor.', tipo: 'password', ok: 'Entrar', icone: '👨‍🏫', maxlength: 64 });
-  if (!pin) return;
-  try {
-    const r = await verificarPin(pin);
-    if (!r.ok) { avisar(r.motivo, 'erro'); return; }
-    ativarModoProfessor();
-    atualizarBadgeProfessor();
-    avisar('Modo professor ativado.', 'ok');
-    navegar(location.hash.slice(1) || 'inicio');
-  } catch (e) {
-    avisar(e.message, 'erro');
-  }
-}
-
-// Atalho escondido: 7 toques no logotipo, ou abrir o app com #prof.
-let toques = 0, timerToques = null;
-$('.logo')?.addEventListener('click', () => {
-  toques++;
-  clearTimeout(timerToques);
-  timerToques = setTimeout(() => { toques = 0; }, 800);
-  if (toques >= 7) { toques = 0; pedirPinProfessor(); }
-});
-
-const abrirComProf = location.hash === '#prof';
-if (abrirComProf) history.replaceState(null, '', location.pathname);
-
-$('#btn-tema').addEventListener('click', () => aplicarTema(temaAtual() === 'claro' ? 'escuro' : 'claro', true));
-
 /* ============ Navegação ============ */
 function marcarMenu(rotaMenu) {
   document.querySelectorAll('.nav-item').forEach(el => {
@@ -278,5 +227,3 @@ window.addEventListener('hashchange', () => navegar(location.hash.slice(1) || 'i
 navegar(location.hash.slice(1) || 'inicio');
 atualizarXP();
 atualizarMarcadores();
-atualizarBadgeProfessor();
-if (abrirComProf) pedirPinProfessor();
